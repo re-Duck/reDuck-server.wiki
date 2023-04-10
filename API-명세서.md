@@ -1,0 +1,106 @@
+## User
+
+### 회원가입
+```java
+POST /user/{userId}
+```
+- RequestBody
+```
+signUpDTO : {
+    "userId":"abcd",
+    "password":"1234",
+    "name":"api docs",
+    "email":"abcd@abcd.com",
+    "company":"cnu",
+    "developAnnual":"0",
+    "school":"cnu"
+}
+```
+- Response
+```
+Success : { status : 201 created }
+```
+```
+Fail : 
+{ 
+    "code": "DUPLICATE_USER_ID",
+    "message": "Duplicated user id",
+    "status" : 400 Bad Request
+}
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
+
+### 유저정보 확인
+```java
+GET /user/{userId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+```
+```
+Fail : 
+{ 
+    "message": "ACCESS TOKEN 이 만료되었습니다.",
+    "status" : 401 Unauthorizated
+}
+{
+    "code": "USER_NOT_EXIST",
+    "message": "User isn't exist",
+    "status" : 400 Bad Request  
+}
+```
+
+## 인증/인가
+
+### 로그인
+```java
+POST /login
+```
+- RequestBody
+```
+{
+    "userId" : "abcd",
+    "password" : "1234"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : 
+{
+    "userId": "test1",
+    "name": "nugnod",
+    "email": "1234@naver.com",
+    "roles": [
+        {
+            "name": "ROLE_USER"
+        }
+    ],
+    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MTEyNzQ1OX0.2EIWvlmutyb_-XJr9AaNrAOnZGvxWLJ9kKCyfM2JzDs",
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MjMzNjk5OX0.5Tml7XEsKrID_bDQSCb2GArTIIoD0e3wvYW4rCoEYZc"
+}
+```
+```
+Fail : 
+{
+    "code": "USER_NOT_EXIST",
+    "message": "User isn't exist",
+    "status" : 400 Bad Request  
+}
+{
+    "code": "INVALID_PASSWORD",
+    "message": "Invalid password",
+    "status" : 400 Bad Request  
+}
+```
