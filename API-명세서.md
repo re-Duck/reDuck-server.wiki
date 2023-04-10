@@ -87,6 +87,13 @@ Response Body :
             "name": "ROLE_USER"
         }
     ],
+    "userProfileImg": {
+        "uploadeFiledName": "증명사진.jpg",
+        "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
+        "extension": "jpg",
+        "size": 148272,
+        "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
+    },
     "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MTEyNzQ1OX0.2EIWvlmutyb_-XJr9AaNrAOnZGvxWLJ9kKCyfM2JzDs",
     "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MjMzNjk5OX0.5Tml7XEsKrID_bDQSCb2GArTIIoD0e3wvYW4rCoEYZc"
 }
