@@ -1,4 +1,4 @@
-## User
+## 사용자
 
 ### 회원가입
 ```java
@@ -6,7 +6,7 @@ POST /user/{userId}
 ```
 - RequestBody
 ```
-signUpDTO : {
+signUpDto : {
     "userId":"abcd",
     "password":"1234",
     "name":"api docs",
@@ -109,5 +109,48 @@ Fail :
     "code": "INVALID_PASSWORD",
     "message": "Invalid password",
     "status" : 400 Bad Request  
+}
+```
+
+## 게시글
+
+### 게시글 작성
+```java
+POST /post/{postOriginId}
+```
+- RequestBody
+```
+postDto : {
+    "title" : "Sample",
+    "userId" : "test11",
+    "content" : "this is the first posting!!",
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "boardType" : "qna"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+Response Body : 
+{
+    "title" : "Sample",
+    "userId" : "test11",
+    "content" : "this is the first posting!!",
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "boardType" : "qna"
+    
+}
+```
+```
+Fail : 
+{ 
+    "code": "DUPLICATE_USER_ID",
+    "message": "Duplicated user id",
+    "status" : 400 Bad Request
+}
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
 }
 ```
