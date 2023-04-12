@@ -118,6 +118,12 @@ Fail :
 ```java
 POST /post/{postOriginId}
 ```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
 - RequestBody
 ```
 postDto : {
@@ -125,7 +131,8 @@ postDto : {
     "userId" : "test11",
     "content" : "this is the first posting!!",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna"
+    "boardType" : "qna",
+    "temporary" : "true"
 }
 ```
 - Response
@@ -137,17 +144,14 @@ Response Body :
     "userId" : "test11",
     "content" : "this is the first posting!!",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna"
-    
+    "boardType" : "qna",
+    "temporary" : "true",
+    "createdAt" : 2023-04-11 16:10:48.203524,
+    "modifiedAt" : 2023-04-11 16:10:48.203524
 }
 ```
 ```
 Fail : 
-{ 
-    "code": "DUPLICATE_USER_ID",
-    "message": "Duplicated user id",
-    "status" : 400 Bad Request
-}
 {
     "code": "INTERNAL_SERVER_ERROR",
     "message": "Internal server error",
