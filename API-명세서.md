@@ -158,3 +158,108 @@ Fail :
     "status" : 500 Internal Server Error  
 }
 ```
+### 게시글 1개 조회
+```java
+GET /post/{postType}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : 
+{
+    "title" : "Sample",
+    "userId" : "test11",
+    "content" : "this is the first posting!!",
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "boardType" : "qna",
+    "temporary" : "true",
+    "createdAt" : 2023-04-11 16:10:48.203524,
+    "modifiedAt" : 2023-04-11 16:10:48.203524
+}
+```
+```
+Fail : 
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
+
+### 게시글 최신순으로 n개 조회
+```java
+GET /post/{postType}/{page}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : 
+posts: [{
+    "title" : "Sample",
+    "userId" : "test11",
+    "content" : "this is the first posting!!",
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "boardType" : "qna",
+    "temporary" : "true",
+    "createdAt" : 2023-04-11 16:10:48.203524,
+    "modifiedAt" : 2023-04-11 16:10:48.203524
+}, { ''' }, { ''' }
+]
+
+```
+```
+Fail : 
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
+
+### postOriginId기준으로 최신의 n개의 게시글 조회
+```java
+GET /post/{postType}/{postOriginId}/{page}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : 
+posts: [{
+    "title" : "Sample",
+    "userId" : "test11",
+    "content" : "this is the first posting!!",
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "boardType" : "qna",
+    "temporary" : "true",
+    "createdAt" : 2023-04-11 16:10:48.203524,
+    "modifiedAt" : 2023-04-11 16:10:48.203524
+}, { ''' }, { ''' }
+]
+
+```
+```
+Fail : 
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
