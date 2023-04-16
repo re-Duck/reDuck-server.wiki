@@ -160,7 +160,7 @@ Fail :
 ```
 ### 게시글 1개 조회
 ```java
-GET /post/{postType}
+GET /post/{postOriginId}
 ```
 - Header { type : Bearer Token }
 ```
@@ -173,14 +173,53 @@ GET /post/{postType}
 Success : { status : 200 ok}
 Response Body : 
 {
-    "title" : "Sample",
-    "userId" : "test11",
-    "content" : "this is the first posting!!",
-    "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna",
-    "temporary" : "true",
-    "createdAt" : 2023-04-11 16:10:48.203524,
-    "modifiedAt" : 2023-04-11 16:10:48.203524
+    "postAuthorId": "test1",
+    "postAuthorProfileimg": {
+        "uploadeFiledName": "sign.png",
+        "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
+        "extension": "png",
+        "size": 6631,
+        "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
+    },
+    "postAuthorName": "test2",
+    "postTitle": "the title",
+    "postContent": "hi",
+    "postOriginId": "post1",
+    "postType": "qna",
+    "postCreatedAt": "2023-04-16T22:51:13.578428",
+    "postUpdatedAt": "2023-04-16T22:51:13.578428",
+    "comments": [
+        {
+            "commentAuthorId": "test1",
+            "commentAuthorName": "test2",
+            "commentAuthorProfileImg": {
+                "uploadeFiledName": "sign.png",
+                "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
+                "extension": "png",
+                "size": 6631,
+                "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
+            },
+            "commentContent": "this is comment",
+            "commentOriginId": "comment1",
+            "commentUpdatedAt": "2023-04-16T22:54:59.673308",
+            "commentCreatedAt": "2023-04-16T22:54:59.673308"
+        },
+        {
+            "commentAuthorId": "test1",
+            "commentAuthorName": "test2",
+            "commentAuthorProfileImg": {
+                "uploadeFiledName": "sign.png",
+                "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
+                "extension": "png",
+                "size": 6631,
+                "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
+            },
+            "commentContent": "this is comment@@@@@@",
+            "commentOriginId": "comment2",
+            "commentUpdatedAt": "2023-04-16T22:55:37.134786",
+            "commentCreatedAt": "2023-04-16T22:55:37.134786"
+        }
+    ]
 }
 ```
 ```
@@ -192,7 +231,7 @@ Fail :
 }
 ```
 
-### 게시글 최신순으로 n개 조회
+### 게시글 최신순으로 n개 조회 => 첫 메인에 보여질 최신 n개의 피드
 ```java
 GET /post/{postType}/{page}
 ```
@@ -206,7 +245,8 @@ GET /post/{postType}/{page}
 ```
 Success : { status : 200 ok}
 Response Body : 
-posts: [{
+posts: [
+{
     "title" : "Sample",
     "userId" : "test11",
     "content" : "this is the first posting!!",
@@ -228,7 +268,7 @@ Fail :
 }
 ```
 
-### postOriginId기준으로 최신의 n개의 게시글 조회
+### postOriginId기준으로 최신의 n개의 게시글 조회 => 스크롤시 데이터 조회
 ```java
 GET /post/{postType}/{postOriginId}/{page}
 ```
