@@ -303,3 +303,36 @@ Fail :
     "status" : 500 Internal Server Error  
 }
 ```
+
+## 댓글
+
+### 댓글 작성
+```java
+POST /post/comment/{postOriginId}/{commentOriginId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody
+```
+commentDto : {
+    "userId":"test1",
+    "content":"this is comment",
+    "postOriginId":"post1",
+    "commentOriginId":"comment1"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+```
+Fail : 
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
