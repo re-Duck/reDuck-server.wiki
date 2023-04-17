@@ -23,8 +23,8 @@ Success : { status : 201 created }
 ```
 Fail : 
 { 
-    "code": "DUPLICATE_USER_ID",
-    "message": "Duplicated user id",
+    "code": "DataIntegrityViolationException",
+    "message": "DataIntegrityViolationException(무결성제약조건 위반)"
     "status" : 400 Bad Request
 }
 {
