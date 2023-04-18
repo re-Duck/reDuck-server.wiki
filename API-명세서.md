@@ -8,7 +8,7 @@ POST /user/{userId}
 ```
 signUpDto : {
     "userId":"abcd",
-    "password":"1234",
+    "password":"qwe123as!",
     "name":"api docs",
     "email":"abcd@abcd.com",
     "company":"cnu",
