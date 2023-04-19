@@ -329,6 +329,7 @@ commentDto : {
 ```
 Success : { status : 201 created}
 ```
+```
 Fail : 
 {
     "code": "INTERNAL_SERVER_ERROR",
