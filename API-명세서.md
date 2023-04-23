@@ -245,17 +245,26 @@ GET /post/{postType}/{page}
 ```
 Success : { status : 200 ok}
 Response Body : 
-posts: [
-{
-    "title" : "Sample",
-    "userId" : "test11",
-    "content" : "this is the first posting!!",
-    "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna",
-    "temporary" : "true",
-    "createdAt" : 2023-04-11 16:10:48.203524,
-    "modifiedAt" : 2023-04-11 16:10:48.203524
-}, { ''' }, { ''' }
+[
+    {
+        "postAuthorId": "test1",
+        "postAuthorProfileImg": {
+            "uploadeFiledName": "증명사진.jpg",
+            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
+            "extension": "jpg",
+            "size": 148272,
+            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
+        },
+        "postAuthorName": "nugnod",
+        "postTitle": "testtesttesttse",
+        "postContent": "123w@dasgfsf4",
+        "postOriginId": "post7",
+        "postType": "qna",
+        "postCreatedAt": "2023-04-22T16:23:21.251824",
+        "postUpdatedAt": "2023-04-22T16:23:21.251824",
+        "comments": null
+    },
+    { ''' }, { ''' }
 ]
 
 ```
@@ -279,21 +288,66 @@ GET /post/{postType}/{postOriginId}/{page}
 }
 ```
 - Response
+
 ```
 Success : { status : 200 ok}
 Response Body : 
-posts: [{
-    "title" : "Sample",
-    "userId" : "test11",
-    "content" : "this is the first posting!!",
-    "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna",
-    "temporary" : "true",
-    "createdAt" : 2023-04-11 16:10:48.203524,
-    "modifiedAt" : 2023-04-11 16:10:48.203524
-}, { ''' }, { ''' }
+[
+    {
+        "postAuthorId": "test1",
+        "postAuthorProfileImg": {
+            "uploadeFiledName": "증명사진.jpg",
+            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
+            "extension": "jpg",
+            "size": 148272,
+            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
+        },
+        "postAuthorName": "nugnod",
+        "postTitle": "testtesttesttse",
+        "postContent": "123w@dasgfsf4",
+        "postOriginId": "post5",
+        "postType": "qna",
+        "postCreatedAt": "2023-04-22T16:23:05.768284",
+        "postUpdatedAt": "2023-04-22T16:23:05.768284",
+        "comments": null
+    },
+    {
+        "postAuthorId": "test1",
+        "postAuthorProfileImg": {
+            "uploadeFiledName": "증명사진.jpg",
+            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
+            "extension": "jpg",
+            "size": 148272,
+            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
+        },
+        "postAuthorName": "nugnod",
+        "postTitle": "testtesttesttse",
+        "postContent": "123w@dasgfsf4",
+        "postOriginId": "post4",
+        "postType": "qna",
+        "postCreatedAt": "2023-04-22T16:22:59.85114",
+        "postUpdatedAt": "2023-04-22T16:22:59.85114",
+        "comments": null
+    },
+    {
+        "postAuthorId": "test1",
+        "postAuthorProfileImg": {
+            "uploadeFiledName": "증명사진.jpg",
+            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
+            "extension": "jpg",
+            "size": 148272,
+            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
+        },
+        "postAuthorName": "nugnod",
+        "postTitle": "testtesttesttse",
+        "postContent": "123w@dasgfsf4",
+        "postOriginId": "post3",
+        "postType": "qna",
+        "postCreatedAt": "2023-04-22T16:20:31.142379",
+        "postUpdatedAt": "2023-04-22T16:20:31.142379",
+        "comments": null
+    }, { ''' }, { ''' }
 ]
-
 ```
 ```
 Fail : 
