@@ -128,7 +128,7 @@ POST /post/{postOriginId}
 ```
 postDto : {
     "title" : "Sample",
-    "userId" : "test11",
+    "userId" : "reduck",
     "content" : "this is the first posting!!",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
     "boardType" : "qna",
@@ -143,7 +143,7 @@ Response Body :
     "title" : "Sample",
     "userId" : "test11",
     "content" : "this is the first posting!!",
-    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "postOriginId" : "post2",
     "boardType" : "qna",
     "temporary" : "true",
     "createdAt" : 2023-04-11 16:10:48.203524,
@@ -373,7 +373,7 @@ POST /post/comment/{postOriginId}/{commentOriginId}
 - RequestBody
 ```
 commentDto : {
-    "userId":"test1",
+    "userId":"reduck",
     "content":"this is comment",
     "postOriginId":"post1",
     "commentOriginId":"comment1"
