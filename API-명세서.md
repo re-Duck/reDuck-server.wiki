@@ -15,6 +15,7 @@ signUpDto : {
     "developAnnual":"0",
     "school":"cnu"
 }
+multipartFile : {이미지 파일}
 ```
 - Response
 ```
@@ -134,6 +135,7 @@ postDto : {
     "boardType" : "qna",
     "temporary" : "true"
 }
+multipartFiles : {이미지 파일}
 ```
 - Response
 ```
