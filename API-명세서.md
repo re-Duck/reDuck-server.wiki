@@ -132,8 +132,7 @@ postDto : {
     "userId" : "reduck",
     "content" : "this is the first posting!!",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna",
-    "temporary" : "true"
+    "boardType" : "qna"
 }
 multipartFiles : {이미지 파일}
 ```
