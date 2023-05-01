@@ -2,7 +2,7 @@
 
 ### 회원가입
 ```java
-POST /user/{userId}
+POST /user
 ```
 - RequestBody
 ```
@@ -117,7 +117,7 @@ Fail :
 
 ### 게시글 작성
 ```java
-POST /post/{postOriginId}
+POST /post
 ```
 - Header { type : Bearer Token }
 ```
@@ -363,7 +363,7 @@ Fail :
 
 ### 댓글 작성
 ```java
-POST /post/comment/{postOriginId}/{commentOriginId}
+POST /post/comment
 ```
 - Header { type : Bearer Token }
 ```
