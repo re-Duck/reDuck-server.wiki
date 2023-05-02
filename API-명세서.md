@@ -117,7 +117,6 @@ Fail :
 ```java
 POST /auth/email
 ```
-```
 - RequestBody
 ```
 emailRequestDto: {
