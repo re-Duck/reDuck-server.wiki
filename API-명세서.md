@@ -35,6 +35,17 @@ Fail :
 }
 ```
 
+### 아이디 중복 확인
+```java
+GET /user/duplicate/{userId}
+```
+- Response
+```java
+Success : { status : 200 ok }
+- 아이디 중복 : { true }
+- 아이디 중복 안됨 : { false }
+```
+
 ### 유저정보 확인
 ```java
 GET /user/{userId}
