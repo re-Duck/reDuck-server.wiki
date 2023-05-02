@@ -113,6 +113,170 @@ Fail :
 }
 ```
 
+### 회원가입 이메일 인증번호 요청
+```java
+POST /auth/email
+```
+```
+- RequestBody
+```
+emailRequestDto: {
+    "email" :"reduck@reduck.com"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "INVALID_PARAMETER",
+    "message": "Invalid Parameter Included",
+    "errors": [
+        {
+            "field": "email",
+            "message": "올바른 형식의 이메일 주소여야 합니다"
+        }
+    ]
+}
+```
+
+### 회사, 학교 이메일 인증번호 요청
+```java
+POST /auth/email
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody
+```
+emailRequestDto: {
+    "email" :"reduck@reduck.com"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "INVALID_PARAMETER",
+    "message": "Invalid Parameter Included",
+    "errors": [
+        {
+            "field": "email",
+            "message": "올바른 형식의 이메일 주소여야 합니다"
+        }
+    ]
+}
+```
+
+### 회원가입 이메일 인증 요청
+```java
+POST /auth/email/user
+```
+- RequestBody
+```
+userEmailRequestDto: {
+    "email" : "reduck@reduck.com",
+    "number" : 123456
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
+    "message": "Email Authentication Number Is Not Match"
+},
+{
+    "status" 400 BAD REQUEST,
+    "code": "EXPIRED_AUTHENTICATION_NUMBER",
+    "message": "Authentication Number Is Expired"
+}
+```
+
+### 회사 이메일 인증 요청
+```java
+POST /auth/email/company
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody
+```
+companyEmailRequestDto: {
+    "email" : "reduck@reduck.com",
+    "number" : 123456
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
+    "message": "Email Authentication Number Is Not Match"
+},
+{
+    "status" 400 BAD REQUEST,
+    "code": "EXPIRED_AUTHENTICATION_NUMBER",
+    "message": "Authentication Number Is Expired"
+}
+```
+
+### 학교 이메일 인증 요청
+```java
+POST /auth/email/school
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody
+```
+schoolEmailRequestDto: {
+    "email" : "reduck@reduck.com",
+    "number" : 123456
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
+    "message": "Email Authentication Number Is Not Match"
+},
+{
+    "status" 400 BAD REQUEST,
+    "code": "EXPIRED_AUTHENTICATION_NUMBER",
+    "message": "Authentication Number Is Expired"
+}
+```
+
 ## 게시글
 
 ### 게시글 작성
