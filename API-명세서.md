@@ -4,7 +4,7 @@
 ```java
 POST /user
 ```
-- RequestBody
+- RequestBody { multipart/form-data }
 ```
 signUpDto : {
     "userId":"abcd",
@@ -15,7 +15,7 @@ signUpDto : {
     "developAnnual":"0",
     "school":"cnu"
 }
-multipartFile : {이미지 파일}
+file: {이미지 파일}
 ```
 - Response
 ```
@@ -299,30 +299,49 @@ POST /post
 "Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
 }
 ```
-- RequestBody
+- RequestBody { multipart/form-data }
 ```
 postDto : {
     "title" : "Sample",
     "userId" : "reduck",
-    "content" : "this is the first posting!!",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
     "boardType" : "qna"
 }
-multipartFiles : {이미지 파일}
+file: { 게시글 파일 text/html }
+```
+- Response
+```
+Success : { status : 201 created}
+```
+```
+Fail : 
+{
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "Internal server error",
+    "status" : 500 Internal Server Error  
+}
+```
+
+### 이미지 저장
+```java
+POST /post/image
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody { multipart/form-data }
+```
+file: { 이미지 파일 }
 ```
 - Response
 ```
 Success : { status : 201 created}
 Response Body : 
 {
-    "title" : "Sample",
-    "userId" : "test11",
-    "content" : "this is the first posting!!",
-    "postOriginId" : "post2",
-    "boardType" : "qna",
-    "temporary" : "true",
-    "createdAt" : 2023-04-11 16:10:48.203524,
-    "modifiedAt" : 2023-04-11 16:10:48.203524
+    "Path where the image is stored"
 }
 ```
 ```
@@ -333,6 +352,7 @@ Fail :
     "status" : 500 Internal Server Error  
 }
 ```
+
 ### 게시글 1개 조회
 ```java
 GET /post/{postOriginId}
