@@ -128,6 +128,12 @@ Fail :
 ```java
 GET /auth/{userId}/token
 ```
+- Header { type : Bearer Token } //refreshToken
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
 - Response
 ```
 Success : { status : 200 ok}
