@@ -124,6 +124,25 @@ Fail :
 }
 ```
 
+### Access 토큰 재발급
+```java
+GET /auth/{userId}/token
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : 
+accessToken : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MTEyNzQ1OX0.2EIWvlmutyb_-XJr9AaNrAOnZGvxWLJ9kKCyfM2JzDs"
+```
+```
+Fail : 
+{
+    "code": "USER_NOT_EXIST",
+    "message": "User isn't exist",
+    "status" : 400 Bad Request  
+}
+```
+
 ### 회원가입 이메일 인증번호 요청
 ```java
 POST /auth/email
