@@ -178,8 +178,8 @@ POST /login
 - RequestBody
 ```
 {
-    "userId" : "abcd",
-    "password" : "1234"
+    "userId" : "reduck",
+    "password" : "abcd1234!"
 }
 ```
 - Response
