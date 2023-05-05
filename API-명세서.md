@@ -175,11 +175,6 @@ Response Body :
     "userId": "test1",
     "name": "nugnod",
     "email": "1234@naver.com",
-    "roles": [
-        {
-            "name": "ROLE_USER"
-        }
-    ],
     "userProfileImg": {
         "uploadeFiledName": "증명사진.jpg",
         "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
@@ -206,7 +201,7 @@ Fail :
 
 ### Access 토큰 재발급
 ```java
-GET /auth/{userId}/token
+GET /auth/token
 ```
 - Header { type : Bearer Token } //refreshToken
 ```
@@ -408,7 +403,6 @@ POST /post
 ```
 postDto : {
     "title" : "Sample",
-    "userId" : "reduck",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
     "postType" : "qna"
 }
@@ -666,7 +660,6 @@ POST /post/comment
 - RequestBody
 ```
 commentDto : {
-    "userId":"reduck",
     "content":"this is comment",
     "postOriginId":"post1",
     "commentOriginId":"comment1"
