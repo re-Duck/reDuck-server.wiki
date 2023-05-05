@@ -46,6 +46,59 @@ Success : { status : 200 ok }
 - 아이디 중복 안됨 : { false }
 ```
 
+### 본인 정보 확인
+```java
+GET /user/me
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+Response Body : {
+    "userId": "test2",
+    "name": "임동윤",
+    "email": "zhfptm12@naver.com",
+    "company": "NAVER",
+    "companyEmail": "naver@naver.com",
+    "companyEmailAuthentication": false,
+    "school": "CNU",
+    "schoolEmail": "cnu@cnu.ac.kr,
+    "schoolEmailAuthentication": false,
+    "developAnnual": "0",
+    "userProfileImg": null,
+    "posts": [
+        {
+            "postTitle": "the title",
+            "postContentPath": null,
+            "postOriginId": "post3",
+            "postType": "qna",
+            "postCreatedAt": "2023-04-25T22:23:43.57965",
+            "postUpdatedAt": "2023-04-25T22:23:43.57965"
+        },
+        {
+            "postTitle": "the title",
+            "postContentPath": null,
+            "postOriginId": "post11",
+            "postType": "qna",
+            "postCreatedAt": "2023-05-01T20:44:39.588915",
+            "postUpdatedAt": "2023-05-01T20:44:39.588915"
+        }
+    ]
+}
+```
+```
+Fail : 
+{ 
+    "message": "ACCESS TOKEN 이 만료되었습니다.",
+    "status" : 401 Unauthorizated
+}
+```
+
 ### 유저정보 확인
 ```java
 GET /user/{userId}
@@ -59,6 +112,34 @@ GET /user/{userId}
 - Response
 ```
 Success : { status : 200 ok}
+Response Body : {
+    "userId": "test",
+    "name": "김동훈",
+    "email": "zhfptm12@naver.com",
+    "company": "구글",
+    "companyEmail": "zhfptm12@gmail.com",
+    "companyEmailAuthentication": true,
+    "school": "충남대학교",
+    "schoolEmail": "zhfptm12@o.cnu.ac.kr",
+    "schoolEmailAuthentication": false,
+    "developAnnual": "4",
+    "userProfileImg": {
+        "uploadedFileName": "줌배경.png",
+        "storagedFileName": "6345ad82-165a-4889-87ec-2855e21b75b9.png",
+        "size": 3444434,
+        "path": "C:\\reduckStorage\\6345ad82-165a-4889-87ec-2855e21b75b9.png"
+    },
+    "posts": [
+        {
+            "postTitle": "the title",
+            "postContentPath": null,
+            "postOriginId": "post1",
+            "postType": null,
+            "postCreatedAt": "2023-04-25T22:16:02.292868",
+            "postUpdatedAt": "2023-04-25T22:16:02.292868"
+        }
+    ]
+}
 ```
 ```
 Fail : 
@@ -102,7 +183,6 @@ Response Body :
     "userProfileImg": {
         "uploadeFiledName": "증명사진.jpg",
         "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-        "extension": "jpg",
         "size": 148272,
         "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
     },
@@ -397,7 +477,6 @@ Response Body :
     "postAuthorProfileimg": {
         "uploadeFiledName": "sign.png",
         "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-        "extension": "png",
         "size": 6631,
         "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
     },
@@ -415,7 +494,6 @@ Response Body :
             "commentAuthorProfileImg": {
                 "uploadeFiledName": "sign.png",
                 "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-                "extension": "png",
                 "size": 6631,
                 "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
             },
@@ -430,7 +508,6 @@ Response Body :
             "commentAuthorProfileImg": {
                 "uploadeFiledName": "sign.png",
                 "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-                "extension": "png",
                 "size": 6631,
                 "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
             },
@@ -471,7 +548,6 @@ Response Body :
         "postAuthorProfileImg": {
             "uploadeFiledName": "증명사진.jpg",
             "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "extension": "jpg",
             "size": 148272,
             "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
         },
@@ -518,7 +594,6 @@ Response Body :
         "postAuthorProfileImg": {
             "uploadeFiledName": "증명사진.jpg",
             "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "extension": "jpg",
             "size": 148272,
             "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
         },
@@ -536,7 +611,6 @@ Response Body :
         "postAuthorProfileImg": {
             "uploadeFiledName": "증명사진.jpg",
             "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "extension": "jpg",
             "size": 148272,
             "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
         },
@@ -554,7 +628,6 @@ Response Body :
         "postAuthorProfileImg": {
             "uploadeFiledName": "증명사진.jpg",
             "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "extension": "jpg",
             "size": 148272,
             "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
         },
