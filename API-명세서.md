@@ -330,7 +330,7 @@ postDto : {
     "title" : "Sample",
     "userId" : "reduck",
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "boardType" : "qna"
+    "postType" : "qna"
 }
 file: { 게시글 파일 text/html }
 ```
