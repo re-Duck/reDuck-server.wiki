@@ -469,7 +469,7 @@ Fail :
 
 ### 게시글 1개 조회
 ```java
-GET /post/{postOriginId}
+GET /post/detail/{postOriginId}
 ```
 - Header { type : Bearer Token }
 ```
@@ -539,7 +539,7 @@ Fail :
 
 ### 게시글 최신순으로 n개 조회 => 첫 메인에 보여질 최신 n개의 피드
 ```java
-GET /post/{postType}/{page}
+GET /post?postType=type&page=1
 ```
 - Header { type : Bearer Token }
 ```
@@ -584,7 +584,7 @@ Fail :
 
 ### postOriginId기준으로 최신의 n개의 게시글 조회 => 스크롤시 데이터 조회
 ```java
-GET /post/{postType}/{postOriginId}/{page}
+GET /post/{postOriginId}?postType=type&page=1
 ```
 - Header { type : Bearer Token }
 ```
