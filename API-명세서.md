@@ -12,8 +12,10 @@ signUpDto : {
     "name":"api docs",
     "email":"abcd@abcd.com",
     "company":"cnu",
-    "developAnnual":"0",
-    "school":"cnu"
+    "companyEmail":"cnu@cnu.ac.kr",
+    "developYear":2023,
+    "school":"cnu",
+    "schoolEmail":"cnu@cnu.com"
 }
 file: {이미지 파일}
 ```
