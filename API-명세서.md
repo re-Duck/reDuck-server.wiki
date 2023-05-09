@@ -436,6 +436,32 @@ Fail :
 }
 ```
 
+### 게시글 삭제
+```java
+Delet /post/{postOriginId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 204 no content}
+```
+```
+Fail : 
+{
+    "code": "POST_NOT_EXIST",
+    "message": "Post isn't exist"
+}
+{
+    "code": "NOT_AUTHORIZED",
+    "message": "You Are Not Authorized"
+}
+```
+
 ### 이미지 저장
 ```java
 POST /post/image
@@ -690,5 +716,31 @@ Fail :
     "code": "INTERNAL_SERVER_ERROR",
     "message": "Internal server error",
     "status" : 500 Internal Server Error  
+}
+```
+
+### 댓글 삭제
+```java
+Delet /post/comment/{commentOriginId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 204 no content}
+```
+```
+Fail : 
+{
+    "code": "COMMENT_NOT_EXIST",
+    "message": "Comment isn't exist"
+}
+{
+    "code": "NOT_AUTHORIZED",
+    "message": "You Are Not Authorized"
 }
 ```
