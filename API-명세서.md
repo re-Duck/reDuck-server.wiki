@@ -12,10 +12,8 @@ signUpDto : {
     "name":"api docs",
     "email":"abcd@abcd.com",
     "company":"cnu",
-    "companyEmail":"cnu@cnu.ac.kr",
-    "developYear":2023,
+    "developYear":{시작연도},
     "school":"cnu",
-    "schoolEmail":"cnu@cnu.com"
 }
 file: {이미지 파일}
 ```
@@ -541,7 +539,7 @@ Fail :
 
 ### 게시글 최신순으로 n개 조회 => 첫 메인에 보여질 최신 n개의 피드
 ```java
-GET /post?postType=type&page=1
+GET /post?postType={type}&page=1
 ```
 - Header { type : Bearer Token }
 ```
@@ -586,7 +584,7 @@ Fail :
 
 ### postOriginId기준으로 최신의 n개의 게시글 조회 => 스크롤시 데이터 조회
 ```java
-GET /post/{postOriginId}?postType=type&page=1
+GET /post/{postOriginId}?postType={type}&page=1
 ```
 - Header { type : Bearer Token }
 ```
