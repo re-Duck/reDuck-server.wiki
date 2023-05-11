@@ -118,12 +118,6 @@ Fail :
 ```java
 GET /user/{userId}
 ```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
 - Response
 ```
 Success : { status : 200 ok}
@@ -497,12 +491,6 @@ Fail :
 ```java
 GET /post/detail/{postOriginId}
 ```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
 - Response
 ```
 Success : { status : 200 ok}
@@ -567,12 +555,6 @@ Fail :
 ```java
 GET /post?postType={type}&page=1
 ```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
 - Response
 ```
 Success : { status : 200 ok}
@@ -612,14 +594,7 @@ Fail :
 ```java
 GET /post/{postOriginId}?postType={type}&page=1
 ```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
 - Response
-
 ```
 Success : { status : 200 ok}
 Response Body : 
