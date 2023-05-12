@@ -408,14 +408,14 @@ POST /post
 "Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
 }
 ```
-- RequestBody { multipart/form-data }
+- RequestBody
 ```
 postDto : {
     "title" : "Sample",
+    "content" : "{content}
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "postType" : "qna"
+    "postType" : {type}
 }
-file: { 게시글 파일 text/html }
 ```
 - Response
 ```
