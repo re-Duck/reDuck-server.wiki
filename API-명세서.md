@@ -551,9 +551,9 @@ Fail :
 }
 ```
 
-### 게시글 최신순으로 n개 조회 => 첫 메인에 보여질 최신 n개의 피드
+### 게시글 최신순으로 n개 조회
 ```java
-GET /post?postType={type}&page=1
+GET /post?postOriginId={postOriginID}&postType={type}&page={page}
 ```
 - Response
 ```
@@ -580,77 +580,6 @@ Response Body :
     { ''' }, { ''' }
 ]
 
-```
-```
-Fail : 
-{
-    "code": "INTERNAL_SERVER_ERROR",
-    "message": "Internal server error",
-    "status" : 500 Internal Server Error  
-}
-```
-
-### postOriginId기준으로 최신의 n개의 게시글 조회 => 스크롤시 데이터 조회
-```java
-GET /post/{postOriginId}?postType={type}&page=1
-```
-- Response
-```
-Success : { status : 200 ok}
-Response Body : 
-[
-    {
-        "postAuthorId": "test1",
-        "postAuthorProfileImg": {
-            "uploadeFiledName": "증명사진.jpg",
-            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "size": 148272,
-            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
-        },
-        "postAuthorName": "nugnod",
-        "postTitle": "testtesttesttse",
-        "postContent": "123w@dasgfsf4",
-        "postOriginId": "post5",
-        "postType": "qna",
-        "postCreatedAt": "2023-04-22T16:23:05.768284",
-        "postUpdatedAt": "2023-04-22T16:23:05.768284",
-        "comments": null
-    },
-    {
-        "postAuthorId": "test1",
-        "postAuthorProfileImg": {
-            "uploadeFiledName": "증명사진.jpg",
-            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "size": 148272,
-            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
-        },
-        "postAuthorName": "nugnod",
-        "postTitle": "testtesttesttse",
-        "postContent": "123w@dasgfsf4",
-        "postOriginId": "post4",
-        "postType": "qna",
-        "postCreatedAt": "2023-04-22T16:22:59.85114",
-        "postUpdatedAt": "2023-04-22T16:22:59.85114",
-        "comments": null
-    },
-    {
-        "postAuthorId": "test1",
-        "postAuthorProfileImg": {
-            "uploadeFiledName": "증명사진.jpg",
-            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "size": 148272,
-            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
-        },
-        "postAuthorName": "nugnod",
-        "postTitle": "testtesttesttse",
-        "postContent": "123w@dasgfsf4",
-        "postOriginId": "post3",
-        "postType": "qna",
-        "postCreatedAt": "2023-04-22T16:20:31.142379",
-        "postUpdatedAt": "2023-04-22T16:20:31.142379",
-        "comments": null
-    }, { ''' }, { ''' }
-]
 ```
 ```
 Fail : 
