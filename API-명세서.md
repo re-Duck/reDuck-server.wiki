@@ -181,17 +181,12 @@ POST /login
 Success : { status : 200 ok}
 Response Body : 
 {
-    "userId": "test1",
-    "name": "nugnod",
-    "email": "1234@naver.com",
-    "userProfileImg": {
-        "uploadeFiledName": "증명사진.jpg",
-        "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-        "size": 148272,
-        "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
-    },
-    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MTEyNzQ1OX0.2EIWvlmutyb_-XJr9AaNrAOnZGvxWLJ9kKCyfM2JzDs",
-    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MSIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODExMjczOTksImV4cCI6MTY4MjMzNjk5OX0.5Tml7XEsKrID_bDQSCb2GArTIIoD0e3wvYW4rCoEYZc"
+    "userId": "test123",
+    "name": "api docs",
+    "email": "abcd@abcd.com",
+    "userProfileImgPath": "",
+    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MTIzIiwicm9sZXMiOlt7Im5hbWUiOiJST0xFX1VTRVIifV0sImlhdCI6MTY4NDM4OTMyMiwiZXhwIjoxNjg0NDc1NzIyfQ.40XzPNMjNT-2VZSoO7OJF_G-79Zo1-71zoJsIH8H9x0",
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MTIzIiwicm9sZXMiOlt7Im5hbWUiOiJST0xFX1VTRVIifV0sImlhdCI6MTY4NDM4OTMyMiwiZXhwIjoxNjg1NTk4OTIyfQ.VwO6SUUUDMKKcbuqGXS2YAOyerMo2p6dDFLngXKu2jo"
 }
 ```
 ```
