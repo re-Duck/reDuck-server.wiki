@@ -425,6 +425,37 @@ Fail :
 }
 ```
 
+### 게시글 수정
+```java
+PUT /post/{postOriginId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- RequestBody
+```
+postDto : {
+    "title" : "Sample",
+    "content" : "{content}
+    "postOriginId" : "abcd-qewe-brdg-ojdd",
+    "postType" : {type}
+}
+```
+- Response
+```
+Success : { status : 200 ok}
+```
+```
+Fail : 
+{
+    "code": "POST_NOT_EXIST",
+    "message": "Post isn't exist"
+}
+```
+
 ### 게시글 삭제
 ```java
 Delet /post/{postOriginId}
@@ -631,6 +662,32 @@ Delet /post/comment/{commentOriginId}
 - Response
 ```
 Success : { status : 204 no content}
+```
+```
+Fail : 
+{
+    "code": "COMMENT_NOT_EXIST",
+    "message": "Comment isn't exist"
+}
+{
+    "code": "NOT_AUTHORIZED",
+    "message": "You Are Not Authorized"
+}
+```
+
+### 댓글 수정
+```java
+PUT /post/comment/{commentOriginId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+- Response
+```
+Success : { status : 200 ok}
 ```
 ```
 Fail : 
