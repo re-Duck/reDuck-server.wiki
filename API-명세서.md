@@ -7,12 +7,13 @@ POST /user
 - RequestBody { multipart/form-data }
 ```
 signUpDto : {
-    "userId":"abcd",
-    "password":"qwe123as!",
+    "userId":"test1",
+    "password":"p39pwt12!",
     "name":"api docs",
-    "email":"abcd@abcd.com",
+    "email":"zhfptm12@naver.com", 
+"emailAuthToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjE2NzU2OCwidXNlciI6InpoZnB0bTEyQG5hdmVyLmNvbSIsImlhdCI6MTY4NDgyNDM5NCwiZXhwIjoxNjg0OTEwNzk0fQ.n9WsMH1HZg7Otl3lNK9H6JHK6yONebvjEjfxTlpTjgg",
     "company":"cnu",
-    "developYear":{시작연도},
+    "developYear":2020,
     "school":"cnu",
 }
 file: {이미지 파일}
@@ -230,7 +231,7 @@ Fail :
 
 ### 회원가입 이메일 인증번호 요청
 ```java
-POST /auth/email
+POST /auth/email/user/number
 ```
 - RequestBody
 ```
@@ -259,7 +260,7 @@ Fail :
 
 ### 회사, 학교 이메일 인증번호 요청
 ```java
-POST /auth/email
+POST /auth/email/number
 ```
 - Header { type : Bearer Token }
 ```
@@ -300,12 +301,15 @@ POST /auth/email/user
 ```
 userEmailRequestDto: {
     "email" : "reduck@reduck.com",
-    "number" : 123456
+    "number" : 123456,
+    "type" : "user"
 }
 ```
 - Response
 ```
-Success : { status : 200 ok}
+Success : { status : 201 created}
+Response Body : { "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
+}
 ```
 ```
 Fail : 
@@ -321,9 +325,9 @@ Fail :
 }
 ```
 
-### 회사 이메일 인증 요청
+### 회사 학교 이메일 인증 요청
 ```java
-POST /auth/email/company
+POST /auth/email
 ```
 - Header { type : Bearer Token }
 ```
@@ -335,47 +339,15 @@ POST /auth/email/company
 ```
 companyEmailRequestDto: {
     "email" : "reduck@reduck.com",
-    "number" : 123456
+    "number" : 123456,
+    "type" : { "company" | "school" }
 }
 ```
 - Response
 ```
-Success : { status : 200 ok}
-```
-```
-Fail : 
-{
-    "status" 400 BAD REQUEST,
-    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
-    "message": "Email Authentication Number Is Not Match"
-},
-{
-    "status" 400 BAD REQUEST,
-    "code": "EXPIRED_AUTHENTICATION_NUMBER",
-    "message": "Authentication Number Is Expired"
+Success : { status : 201 created}
+Response Body : { "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
 }
-```
-
-### 학교 이메일 인증 요청
-```java
-POST /auth/email/school
-```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
-- RequestBody
-```
-schoolEmailRequestDto: {
-    "email" : "reduck@reduck.com",
-    "number" : 123456
-}
-```
-- Response
-```
-Success : { status : 200 ok}
 ```
 ```
 Fail : 
