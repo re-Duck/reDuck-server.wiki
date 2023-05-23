@@ -62,6 +62,47 @@ DELETE /user
 Success : { status : 204 no content }
 ```
 
+### 개인 정보 수정
+```java
+PUT /user/{userId}
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
+```
+-Request Body
+```
+{
+    "name":"modify my info@@",
+    "email":"zhfptm12@naver.com",
+    "emailAuthToken": { 수정 대상 ? {emailAuthToken} : "" },
+    "company":"cnu",
+    "companyEmail":"zhfptm12@gmail.com",
+    "companyEmailAuthToken": { 수정 대상 ? {companyEmailAuthToken} : "" },
+    "developYear":2020,
+    "school":"cnu",
+    "schoolEmail":"zhfptm12@o.cnu.ac.kr",
+    "schoolEmailAuthToken":{ 수정 대상 ? {companyEmailAuthToken} : "" },
+}
+```
+- Response
+```
+Success : { status : 201 created}
+```
+```
+Fail : 
+{ 
+    "message": "ACCESS TOKEN 이 만료되었습니다.",
+    "status" : 401 Unauthorizated
+}
+{
+    "code": "UNAUTHENTICATED_EMAIL",
+    "message": "This Is An Unverified Email."
+}
+```
+
 ### 본인 정보 확인
 ```java
 GET /user/me
@@ -308,7 +349,8 @@ userEmailRequestDto: {
 - Response
 ```
 Success : { status : 201 created}
-Response Body : { "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
+Response Body : {
+"emailAuthToken" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
 }
 ```
 ```
@@ -346,7 +388,8 @@ companyEmailRequestDto: {
 - Response
 ```
 Success : { status : 201 created}
-Response Body : { "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
+Response Body : {
+"emailAuthToken" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
 }
 ```
 ```
