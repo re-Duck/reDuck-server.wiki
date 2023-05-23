@@ -117,17 +117,17 @@ GET /user/me
 ```
 Success : { status : 200 ok}
 Response Body : {
-    "userId": "test2",
-    "name": "임동윤",
+    "userId": "test1",
+    "name": "modify my info@@",
     "email": "zhfptm12@naver.com",
-    "company": "NAVER",
-    "companyEmail": "naver@naver.com",
-    "companyEmailAuthentication": false,
-    "school": "CNU",
-    "schoolEmail": "cnu@cnu.ac.kr,
+    "company": "cnu",
+    "companyEmail": "zhfptm12@gmail.com",
+    "companyEmailAuthentication": true,
+    "school": "cnu",
+    "schoolEmail": null,
     "schoolEmailAuthentication": false,
-    "developAnnual": "0",
-    "userProfileImg": null,
+    "developAnnual": "4",
+    "userProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
     "posts": [
         {
             "postTitle": "the title",
@@ -164,22 +164,17 @@ GET /user/{userId}
 ```
 Success : { status : 200 ok}
 Response Body : {
-    "userId": "test",
-    "name": "김동훈",
+    "userId": "test1",
+    "name": "modify my info@@",
     "email": "zhfptm12@naver.com",
-    "company": "구글",
+    "company": "cnu",
     "companyEmail": "zhfptm12@gmail.com",
     "companyEmailAuthentication": true,
-    "school": "충남대학교",
-    "schoolEmail": "zhfptm12@o.cnu.ac.kr",
+    "school": "cnu",
+    "schoolEmail": null,
     "schoolEmailAuthentication": false,
     "developAnnual": "4",
-    "userProfileImg": {
-        "uploadedFileName": "줌배경.png",
-        "storagedFileName": "6345ad82-165a-4889-87ec-2855e21b75b9.png",
-        "size": 3444434,
-        "path": "C:\\reduckStorage\\6345ad82-165a-4889-87ec-2855e21b75b9.png"
-    },
+    "userProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
     "posts": [
         {
             "postTitle": "the title",
@@ -456,7 +451,7 @@ postDto : {
     "title" : "Sample",
     "content" : "{content}
     "postOriginId" : "abcd-qewe-brdg-ojdd",
-    "postType" : {type}
+    "postType" : { "qna" | "stack" }
 }
 ```
 - Response
@@ -538,13 +533,8 @@ Success : { status : 200 ok}
 Response Body : 
 {
     "postAuthorId": "test1",
-    "postAuthorProfileimg": {
-        "uploadeFiledName": "sign.png",
-        "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-        "size": 6631,
-        "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
-    },
-    "postAuthorName": "test2",
+    "postAuthorProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
+    "postAuthorName": "@@DASD",
     "postTitle": "the title",
     "postContent": "hi",
     "postOriginId": "post1",
@@ -555,12 +545,7 @@ Response Body :
         {
             "commentAuthorId": "test1",
             "commentAuthorName": "test2",
-            "commentAuthorProfileImg": {
-                "uploadeFiledName": "sign.png",
-                "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-                "size": 6631,
-                "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
-            },
+            "commentAuthorProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",,
             "commentContent": "this is comment",
             "commentOriginId": "comment1",
             "commentUpdatedAt": "2023-04-16T22:54:59.673308",
@@ -569,12 +554,7 @@ Response Body :
         {
             "commentAuthorId": "test1",
             "commentAuthorName": "test2",
-            "commentAuthorProfileImg": {
-                "uploadeFiledName": "sign.png",
-                "storageFileName": "4451894a-3f80-47f9-b05f-ebd9e470ac74.png",
-                "size": 6631,
-                "path": "C:\\reduckStorage\\4451894a-3f80-47f9-b05f-ebd9e470ac74.png"
-            },
+            "commentAuthorProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
             "commentContent": "this is comment@@@@@@",
             "commentOriginId": "comment2",
             "commentUpdatedAt": "2023-04-16T22:55:37.134786",
@@ -592,9 +572,9 @@ Fail :
 }
 ```
 
-### 게시글 최신순으로 n개 조회
+### 게시글 page수 만큼 조회
 ```java
-GET /post?postOriginId={postOriginID}&postType={type}&page={page}
+GET /post?postOriginId={postOriginId}&postType={type}&page={page}
 ```
 - Response
 ```
@@ -603,12 +583,7 @@ Response Body :
 [
     {
         "postAuthorId": "test1",
-        "postAuthorProfileImg": {
-            "uploadeFiledName": "증명사진.jpg",
-            "storageFileName": "16a03947-b1d1-45a1-bcc2-225b0e113971.jpg",
-            "size": 148272,
-            "path": "C:\\reduckStorage\\16a03947-b1d1-45a1-bcc2-225b0e113971.jpg"
-        },
+        "postAuthorProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
         "postAuthorName": "nugnod",
         "postTitle": "testtesttesttse",
         "postContent": "123w@dasgfsf4",
