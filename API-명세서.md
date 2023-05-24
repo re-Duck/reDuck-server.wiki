@@ -103,59 +103,6 @@ Fail :
 }
 ```
 
-### 본인 정보 확인
-```java
-GET /user/me
-```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
-- Response
-```
-Success : { status : 200 ok}
-Response Body : {
-    "userId": "test1",
-    "name": "modify my info@@",
-    "email": "zhfptm12@naver.com",
-    "company": "cnu",
-    "companyEmail": "zhfptm12@gmail.com",
-    "companyEmailAuthentication": true,
-    "school": "cnu",
-    "schoolEmail": null,
-    "schoolEmailAuthentication": false,
-    "developAnnual": "4",
-    "userProfileImgPath": "C:\\reduckStorage\\profile\\test1\\ab2756f7-2198-42d1-b99a-ea845ce52a76.webp",
-    "posts": [
-        {
-            "postTitle": "the title",
-            "postContentPath": null,
-            "postOriginId": "post3",
-            "postType": "qna",
-            "postCreatedAt": "2023-04-25T22:23:43.57965",
-            "postUpdatedAt": "2023-04-25T22:23:43.57965"
-        },
-        {
-            "postTitle": "the title",
-            "postContentPath": null,
-            "postOriginId": "post11",
-            "postType": "qna",
-            "postCreatedAt": "2023-05-01T20:44:39.588915",
-            "postUpdatedAt": "2023-05-01T20:44:39.588915"
-        }
-    ]
-}
-```
-```
-Fail : 
-{ 
-    "message": "ACCESS TOKEN 이 만료되었습니다.",
-    "status" : 401 Unauthorizated
-}
-```
-
 ### 유저정보 확인
 ```java
 GET /user/{userId}
@@ -265,36 +212,7 @@ Fail :
 }
 ```
 
-### 회원가입 이메일 인증번호 요청
-```java
-POST /auth/email/user/number
-```
-- RequestBody
-```
-emailRequestDto: {
-    "email" :"reduck@reduck.com"
-}
-```
-- Response
-```
-Success : { status : 201 created}
-```
-```
-Fail : 
-{
-    "status" 400 BAD REQUEST,
-    "code": "INVALID_PARAMETER",
-    "message": "Invalid Parameter Included",
-    "errors": [
-        {
-            "field": "email",
-            "message": "올바른 형식의 이메일 주소여야 합니다"
-        }
-    ]
-}
-```
-
-### 회사, 학교 이메일 인증번호 요청
+### 이메일 인증번호 요청
 ```java
 POST /auth/email/number
 ```
@@ -329,55 +247,16 @@ Fail :
 }
 ```
 
-### 회원가입 이메일 인증 요청
-```java
-POST /auth/email/user
-```
-- RequestBody
-```
-userEmailRequestDto: {
-    "email" : "reduck@reduck.com",
-    "number" : 123456,
-    "type" : "user"
-}
-```
-- Response
-```
-Success : { status : 201 created}
-Response Body : {
-"emailAuthToken" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
-}
-```
-```
-Fail : 
-{
-    "status" 400 BAD REQUEST,
-    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
-    "message": "Email Authentication Number Is Not Match"
-},
-{
-    "status" 400 BAD REQUEST,
-    "code": "EXPIRED_AUTHENTICATION_NUMBER",
-    "message": "Authentication Number Is Expired"
-}
-```
-
-### 회사, 학교 이메일 인증 요청
+### 이메일 인증 요청
 ```java
 POST /auth/email
 ```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
-```
 - RequestBody
 ```
-companyEmailRequestDto: {
+emailAuthRequestDto : {
     "email" : "reduck@reduck.com",
     "number" : 123456,
-    "type" : { "company" | "school" }
+    "type" : { "user" | "company" | "school" }
 }
 ```
 - Response
