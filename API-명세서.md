@@ -212,19 +212,13 @@ Fail :
 }
 ```
 
-### 이메일 인증번호 요청
+### 회원가입에서, 이메일 인증번호 요청
 ```java
-POST /auth/email/number
-```
-- Header { type : Bearer Token }
-```
-{
-"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
-}
+POST /auth/email/user/number
 ```
 - RequestBody
 ```
-emailRequestDto: {
+userEmailRequestDto : {
     "email" :"reduck@reduck.com"
 }
 ```
@@ -247,13 +241,82 @@ Fail :
 }
 ```
 
-### 이메일 인증 요청
+### 마이페이지에서, 이메일 인증번호 요청
 ```java
-POST /auth/email
+POST /auth/email/profile/number
+```
+- Header { type : Bearer Token }
+```
+{
+"Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
+}
 ```
 - RequestBody
 ```
-emailAuthRequestDto : {
+profileEmailRequestDto : {
+    "email" :"reduck@reduck.com"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "INVALID_PARAMETER",
+    "message": "Invalid Parameter Included",
+    "errors": [
+        {
+            "field": "email",
+            "message": "올바른 형식의 이메일 주소여야 합니다"
+        }
+    ]
+}
+```
+
+### 회원가입에서, 이메일 인증 요청
+```java
+POST /auth/email/user
+```
+- RequestBody
+```
+userEmailAuthRequestDto : {
+    "email" : "reduck@reduck.com",
+    "number" : 123456,
+    "type" : "user"
+}
+```
+- Response
+```
+Success : { status : 201 created}
+Response Body : {
+"emailAuthToken" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlbWFpbEF1dGhlbnRpY2F0aW9uVG9rZW4iLCJudW1iZXIiOjI1NjkxNSwiY29tcGFueSI6InpoZnB0bTEyQGdtYWlsLmNvbSIsImlhdCI6MTY4NDgyNjA1NSwiZXhwIjoxNjg0OTEyNDU1fQ.-dWCgr19e7fpiBvbLd51XFUJ-DXgVnS9q1j7oXVfyOA"
+}
+```
+```
+Fail : 
+{
+    "status" 400 BAD REQUEST,
+    "code": "AUTHENTICATON_NUMBER_NOT_MATCH",
+    "message": "Email Authentication Number Is Not Match"
+},
+{
+    "status" 400 BAD REQUEST,
+    "code": "EXPIRED_AUTHENTICATION_NUMBER",
+    "message": "Authentication Number Is Expired"
+}
+```
+
+
+### 마이페이지에서, 이메일 인증 요청
+```java
+POST /auth/email/profile
+```
+- RequestBody
+```
+profileEmailAuthRequestDto : {
     "email" : "reduck@reduck.com",
     "number" : 123456,
     "type" : { "user" | "company" | "school" }
