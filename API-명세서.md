@@ -218,7 +218,7 @@ POST /auth/email/user/number
 ```
 - RequestBody
 ```
-userEmailRequestDto : {
+{
     "email" :"reduck@reduck.com"
 }
 ```
@@ -253,7 +253,7 @@ POST /auth/email/profile/number
 ```
 - RequestBody
 ```
-profileEmailRequestDto : {
+{
     "email" :"reduck@reduck.com"
 }
 ```
@@ -282,7 +282,7 @@ POST /auth/email/user
 ```
 - RequestBody
 ```
-userEmailAuthRequestDto : {
+{
     "email" : "reduck@reduck.com",
     "number" : 123456,
     "type" : "user"
@@ -316,7 +316,7 @@ POST /auth/email/profile
 ```
 - RequestBody
 ```
-profileEmailAuthRequestDto : {
+{
     "email" : "reduck@reduck.com",
     "number" : 123456,
     "type" : { "user" | "company" | "school" }
@@ -357,7 +357,7 @@ POST /post
 ```
 - RequestBody
 ```
-postDto : {
+{
     "title" : "Sample",
     "content" : "{content}
     "postOriginId" : "abcd-qewe-brdg-ojdd",
@@ -389,7 +389,7 @@ PUT /post/{postOriginId}
 ```
 - RequestBody
 ```
-postDto : {
+{
     "title" : "Sample",
     "content" : "{content}
     "postOriginId" : "abcd-qewe-brdg-ojdd",
@@ -562,7 +562,7 @@ POST /post/comment
 ```
 - RequestBody
 ```
-commentDto : {
+{
     "content":"this is comment",
     "postOriginId":"post1",
     "commentOriginId":"comment1"
@@ -619,7 +619,7 @@ PUT /post/comment/{commentOriginId}
 ```
 - Request Body
 ```
-commentDto: {
+{
     "content" : "{content}
     "commentOriginId" : { commentOriginId },
 }
