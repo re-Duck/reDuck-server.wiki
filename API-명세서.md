@@ -617,6 +617,14 @@ PUT /post/comment/{commentOriginId}
 "Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
 }
 ```
+- Request Body
+```
+commentDto: {
+    "content" : "{content}
+    "commentOriginId" : { commentOriginId },
+    "postOriginId" : { postOriginId }
+}
+```
 - Response
 ```
 Success : { status : 200 ok}
