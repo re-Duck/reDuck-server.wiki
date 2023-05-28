@@ -622,7 +622,6 @@ PUT /post/comment/{commentOriginId}
 commentDto: {
     "content" : "{content}
     "commentOriginId" : { commentOriginId },
-    "postOriginId" : { postOriginId }
 }
 ```
 - Response
