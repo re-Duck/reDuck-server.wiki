@@ -72,9 +72,11 @@ PUT /user/{userId}
 "Authorization" : "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MyIsInJvbGVzIjpbeyJuYW1lIjoiUk9MRV9VU0VSIn1dLCJpYXQiOjE2ODA3MTQxNDEsImV4cCI6MTY4MDcxNDE3MX0.9vk4SHWp7Nfy2wIS59TuGH7qOCZeyt-wqNnTdQ3ZiGo"
 }
 ```
--Request Body
+- RequestBody { multipart/form-data }
 ```
-{
+modifyUserDto : {
+    "password": { 기존 비밀번호 },
+    "newPassword": { 변경할 비밀번호 },
     "name":"modify my info@@",
     "email":"zhfptm12@naver.com",
     "emailAuthToken": { 수정 대상 ? {emailAuthToken} : "" },
@@ -86,6 +88,7 @@ PUT /user/{userId}
     "schoolEmail":"zhfptm12@o.cnu.ac.kr",
     "schoolEmailAuthToken":{ 수정 대상 ? {companyEmailAuthToken} : "" },
 }
+file: {이미지 파일}
 ```
 - Response
 ```
